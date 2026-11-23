@@ -1,31 +1,30 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>What entropy tells us about data compression</title>
-        <link rel="stylesheet" href="css/text.css" >
-        <link rel="stylesheet" href="css/layout.css" >
-		<link rel="stylesheet" href="css/sidebar.css" >
-    </head>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What entropy tells us about data compression</title>
+    <link rel="stylesheet" href="css/text.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/sidebar.css">
+</head>
+<body>
+    <div id="notescontainer">
+        <div id="notesheader">
+            <ul class="link-bar">
+                <li><a href="https://gwlucastrig.github.io/gridfour/">Home</a></li>
+                <li>|</li>
+                <li><a href="https://github.com/gwlucastrig/gridfour">Code (GitHub)</a></li>
+                <li>|</li>
+                <li><a href="https://gwlucastrig.github.io/GridfourDocs/notes/index.html">Project Notes</a></li>
+                <li>|</li>
+                <li><a href="EntropyMetricForDataCompressionCaseStudies.html">Part II: Case Studies</a></li>
+                <li>|</li>
+            </ul>
+        </div>
 
-
-    <body>
-        <div id="notescontainer">
-            <div id="notesheader">
-                <ul class="link-bar">
-                    <li> <a href="https://gwlucastrig.github.io/gridfour/">Home</a> </li>
-                    <li>|</li>
-                    <li><a href="https://github.com/gwlucastrig/gridfour">Code (Github)</a></li>
-                    <li>|</li>
-                    <li><a href="https://gwlucastrig.github.io/GridfourDocs/notes/index.html">Project Notes</a></li>
-                    <li>|</li>
-                    <li><a href="EntropyMetricForDataCompressionCaseStudies.html">Part II: Case Studies</a></li>
-                    <li>|</li>
-                </ul>
-            </div>
-            <aside id="sidebar" aria-label="Table of contents">
-			<nav>
+        <aside id="sidebar" aria-label="Table of contents">
+            <nav>
                 <h2>Contents</h2>
                 <ul>
                     <li><a href="#introduction">Introduction</a></li>
@@ -48,337 +47,316 @@
                     <li><a href="#conclusion">Conclusion</a></li>
                     <li><a href="#references">References</a></li>
                 </ul>
-				</nav>
-            </aside>
+            </nav>
+        </aside>
 
-            <div id="notescontent">
-                <div class="titleblock">
-                    <p class="blocktitle">
-                        What Entropy tells us about data compression<br>
-                        Part I: Concepts
-                    </p>
-					<p class="blockauthor">by G.W. Lucas<br>Posted August 2026</p>
-                </div>
-                <h1 id="introduction">Introduction</h1>
-                <p>When we implement a data compression technique, one of the
-                    first questions we might ask is “how well does it work?”  Looking at the ratio
-                    of the sizes for input versus output (the <i>compression ratio</i>) gives us a
-                    place to start. But the answer it provides is incomplete. The compression ratio
-                    depends as much on the nature of the input data as it does the effectiveness of
-                    the compression technique.  A trivial input set consisting of a
-                    single symbol repeated multiple times will yield a high compression ratio
-                    for virtually any implementation. A complex data set, or one consisting of a highly
-                    random selection of symbols, may resist even the best compression techniques.</p>
+        <div id="notescontent">
+            <div class="titleblock">
+                <p class="blocktitle">
+                    What entropy tells us about data compression<br>
+                    Part I: Concepts
+                </p>
+                <p class="blockauthor">by G.W. Lucas<br>Posted August 2026</p>
+            </div>
 
-                <p>To understand the effectiveness of a compression technique,
-                    we need a way to assess the complexity of an input data set.  One tool for
-                    doing so is provided by the <i>information entropy</i> metric introduced by
-                    Claude Shannon in his groundbreaking paper “A Mathematical Theory of
-                    Communication” (Shannon, 1948).   </p>
+            <h1 id="introduction">Introduction</h1>
+            <p>When we implement a data compression technique, one of the
+                first questions we might ask is, “How well does it work?” Looking at the ratio
+                of the sizes of the input and output (the <i>compression ratio</i>) gives us a
+                place to start. But the answer it provides is incomplete. The compression ratio
+                depends as much on the nature of the input data as it does on the effectiveness of
+                the compression technique. A trivial input set consisting of a
+                single symbol repeated many times will yield a high compression ratio
+                for virtually any implementation. A complex data set, or one consisting of a highly
+                random selection of symbols, may resist even the best compression techniques.</p>
 
+            <p>To understand the effectiveness of a compression technique,
+                we need a way to assess the complexity of an input data set. One tool for
+                doing so is the <i>information entropy</i> metric introduced by
+                Claude Shannon in his groundbreaking paper “A Mathematical Theory of
+                Communication” (Shannon, 1948).</p>
 
-                <h1 id="entropy">Entropy</h1>
+            <h1 id="entropy">Entropy</h1>
 
-                <p>In the 1940s, Shannon developed a mathematically rigorous
-                    treatment of the problem of transmitting digital data over a noisy
-                    communications channel (Soni &amp; Goodman, p. 115).  The resulting 77 page
-                    paper has been called “one of the great analytical achievements of the 20<sup>th</sup>
-                    century” (MIT, 2001). Its primary focus was establishing a mathematics-based
-                    framework for error-free communications. But, in doing so, the paper provided
-                    the theoretical underpinnings modern data compression. Part of that was the
-                    introduction of the concept of entropy. What is the lowest bound to which a
-                    data source can be encoded without a loss of information?  Indeed, how can we
-                    even define the idea of information?</p>
+            <p>In the 1940s, Shannon developed a mathematically rigorous
+                treatment of the problem of transmitting digital data over a noisy
+                communications channel (Soni &amp; Goodman, p. 115). The resulting 77-page
+                paper has been called “one of the great analytical achievements of the 20<sup>th</sup>
+                century” (MIT, 2001). Its primary focus was establishing a mathematics-based
+                framework for error-free communications. But, in doing so, the paper provided
+                the theoretical underpinnings for modern data compression. Part of that work was the
+                introduction of the concept of entropy. What is the lowest bound to which a
+                data source can be encoded without losing information? Indeed, how can we
+                even define the idea of information?</p>
 
-                <p>Shannon realized that the information content of a text
-                    could be quantified based on the idea of predictability.  Consider a text
-                    consisting of a single character repeated many times. Since the value of the
-                    next symbol in the text is always known beforehand, it conveys no new
-                    information. Alternatively, consider a case where a text consists of a
-                    non-trivial symbol set and the selection of the next symbol in a sequence
-                    cannot be predicted with perfect certainty. Shannon demonstrated that each new
-                    symbol would contribute information based on the degree to which it was
-                    unpredictable. Shannon provided a way of quantifying this process using a
-                    metric he named <i>entropy.</i></p>
+            <p>Shannon realized that the information content of a text
+                could be quantified based on the idea of predictability. Consider a text
+                consisting of a single character repeated many times. Since the value of the
+                next symbol in the text is always known beforehand, it conveys no new
+                information. Alternatively, consider a text that consists of a
+                non-trivial symbol set and for which the next symbol cannot be predicted with perfect certainty.
+                Shannon demonstrated that each new symbol contributes information based on the degree to which it is
+                unpredictable. Shannon provided a way to quantify this process using a
+                metric he named <i>entropy</i>.</p>
 
-                <p>Shannon also demonstrated that the entropy metric provides a lower bound for 
-                    the average code length of a lossless representation. This result is known as the
-                    <i>source coding theorem</i> (Wikipedia 2024c). It applies in cases where a variable-length
-                    binary code is assigned to each unique symbol in an arbitrary text or sequence of numeric values.
-                    In such cases, the theorem allows us to use the entropy calculation as a way of
-                    evaluating the effectiveness of a data compression implementation.</p>
+            <p>Shannon also demonstrated that the entropy metric provides a lower bound for
+                the average code length of a lossless representation. This result is known as the
+                <i>source coding theorem</i> (Wikipedia, 2024c). It applies when a variable-length
+                binary code is assigned to each unique symbol in an arbitrary text or sequence of numeric values.
+                In such cases, the theorem allows us to use the entropy calculation to
+                evaluate the effectiveness of a data compression implementation.</p>
 
-                <p class="blocknote"><b>Note:</b> For an engaging and accessible explanation of
-                    the entropy concept, see Josh Starmer’s video
-                    <a href="https://www.youtube.com/watch?v=YtebGVx-Fxw">Entropy (for Data Science) Clearly Explained!!!</a> on YouTube (Starmer, 2024).
-                    I think you will find that the video lives up to its title</p>
+            <p class="blocknote"><b>Note:</b> For an engaging and accessible explanation of
+                the entropy concept, see Josh Starmer’s video
+                <a href="https://www.youtube.com/watch?v=YtebGVx-Fxw">Entropy (for Data Science) Clearly Explained!!!</a>
+                on YouTube (Starmer, 2024). I think you will find that the video lives up to its title.</p>
 
-                <h2 id="entropy-calculation">The entropy calculation</h2>
+            <h2 id="entropy-calculation">The entropy calculation</h2>
 
-                <p>Let’s look at Shannon’s entropy calculation. Consider a
-                    text to be a data set <img alt="data set" src="EntropyMetricForDataCompression_files/image001.png" style="vertical-align:top">
-                    that consists of a set of unique values
-                    <img alt="Values" src="EntropyMetricForDataCompression_files/image002.png" style="vertical-align:top" >
-                    each occurring with a distinct probability
-                    <img alt="Probability" src="EntropyMetricForDataCompression_files/image003.png" style="vertical-align:top" >.
-                    These values may be letters of the alphabet, numerical values for a raster data product, or
-                    any information that can be serialized and encoded.  For our purposes, we can
-                    write Shannon’s entropy equation as</p>
+            <p>Let’s look at Shannon’s entropy calculation. Consider a
+                text to be a data set <img alt="Data set" src="EntropyMetricForDataCompression_files/image001.png" style="vertical-align: top">
+                that consists of a set of unique values
+                <img alt="Values" src="EntropyMetricForDataCompression_files/image002.png" style="vertical-align: top">
+                each occurring with a distinct probability
+                <img alt="Probability" src="EntropyMetricForDataCompression_files/image003.png" style="vertical-align: top">.
+                These values may be letters of the alphabet, numerical values in a raster data product, or
+                any information that can be serialized and encoded. For our purposes, we can
+                write Shannon’s entropy equation as</p>
 
-                <img class="imageCentered" alt="Shannon's entropy formula first-order" 
-				width="195" height="63" src="EntropyMetricForDataCompression_files/EntropyFormula.png">
+            <img class="imageCentered" alt="First-order Shannon entropy formula"
+                width="195" height="63" src="EntropyMetricForDataCompression_files/EntropyFormula.png">
 
+            <p>Because we are interested in digital applications, we use
+                the base-2 logarithm to obtain a value in bits. Shannon’s proofs and derivations can be written
+                using any logarithm base. But, by using base 2, we can
+                describe entropy in terms of a <i>rate</i> given in
+                <i>bits per symbol</i>. Incidentally, the term “bits” was introduced in Shannon’s
+                original paper. He attributed the term to <a href="https://en.wikipedia.org/wiki/John_Tukey">J.W. Tukey</a> (Shannon, p. 1).</p>
 
-                <p>Because we are interested in digital applications, we use
-                    the log base 2 to obtain a value in bits. Shannon’s proofs and derivations can be written
-                    with any log base.  But, by using the log base 2, we can 
-                    describe entropy in terms of a <i>rate</i> given in
-                    <i>bits-per-symbol</i>.  Incidentally, the term “bits” was introduced in Shannon’s
-                    original paper. He attributed the term to <a href="https://en.wikipedia.org/wiki/John_Tukey">J.W. Tukey</a> (Shannon, p. 1).</p>
+            <p>The concept of information entropy should not be confused
+                with the idea from physics, although the equation above resembles Gibbs’s formula
+                (Wikipedia, 2024a). Shannon himself claimed that he chose the term <i>entropy</i>
+                based on a suggestion from <a href="https://en.wikipedia.org/wiki/John_von_Neumann">John von Neumann</a> (Soni &amp; Goodman, p. 162).</p>
 
-                <p>The concept of information entropy should not be confused
-                    with the idea from physics, though the equation above resembles Gibbs formula
-                    (Wikipedia, 2024a). Shannon himself claimed that he chose the term <i>entropy</i>
-                    based on the suggestion of <a href="https://en.wikipedia.org/wiki/John_von_Neumann">John von Neumann</a> (Soni &amp; Goodman, p. 162).</p>
+            <h2 id="applying-entropy">Applying entropy</h2>
 
-                <h2 id="applying-entropy">Applying entropy</h2>
+            <p>To illustrate the entropy concept, let’s consider a couple of applications.</p>
 
-                <p>To illustrate the entropy concept, let’s consider a couple of applications.</p>
+            <p><b>Natural-language text:</b> The probability for each
+                symbol in the alphabet is computed by dividing the number of times it occurs in
+                the text by the total number of symbols in the text. In Western
+                languages, the vowel “e” occurs more frequently than the character “q.” Thus,
+                “e” has a high probability and “q” has a low probability.
+                Using that approach to evaluate a text extract from this document produces an
+                entropy value of approximately 4.79 bits per symbol.</p>
 
-                <p><b>Natural language text:</b> The probability for each
-                    symbol in the alphabet is computed based on the number of times it occurs in
-                    the text divided by the total number of symbols in the text. In Western
-                    languages the vowel ‘e’ occurs more frequently than the character ‘q’. So the
-                    character ‘e’ has a high probability and the character ‘q’ has a low probability.
-                    Using that approach to evaluate a text extract from this document produces an
-                    entropy value of approximately 4.79.</p>
+            <p><b>Numeric data:</b> The most common way to compute entropy for numeric data is to treat individual bytes as symbols.
+                Since a byte can take 256 separate values (typically 0 to 255), this approach
+                limits the maximum number of unique symbols in a data stream and simplifies
+                the process of counting symbols and computing probabilities. Shannon’s
+                definition of entropy is broad enough to accommodate symbol sets consisting of alternative
+                data types, such as integers or even floating-point values. Examples of this approach
+                are given in <a href="EntropyMetricForDataCompressionCaseStudies.html">Part II of this article</a>.</p>
 
-                <p><b>Numeric data</b>: The most common way to compute entropy for numeric data is to treat individual bytes as symbols.
-                    Since a byte can take on 256 separate values (typically, 0 to 255), this approach
-                    limits the maximum number of unique symbols in a data stream and simplifies
-                    the process of counting symbols and computing probabilities. Shannon's
-                    definition of entropy is broad enough to accommodate symbol sets consisting of alternative
-                    data types, such as integers or even floating-point values. Examples of this approach
-                    are given in <a href="EntropyMetricForDataCompressionCaseStudies.html">Part II of this article</a>.</p>
+            <h2 id="higher-order-models">Higher-order models for entropy and conditional probability</h2>
 
-                <h2 id="higher-order-models">Higher order models for entropy and conditional probability</h2>
+            <p>The entropy specification presented above does not
+                consider the order of symbols. It treats the probability of any particular
+                symbol as independent of the symbols that precede it. That formulation is often
+                referred to as a <i>first-order model</i>. In practice, of course, the
+                probability of finding a character in natural-language text or a value in
+                a numeric sequence is often influenced by its predecessors. For example, in
+                languages with Latin roots, the letter “q” is generally followed by the letter
+                “u.” Thus, the probability that a particular letter has the value “u” varies
+                significantly depending on whether the previous letter was “q” (question,
+                qu’est-ce que, queso, quindici, quem, …, quod erat demonstrandum).</p>
 
-                <p>The entropy specification presented above does not
-                    consider the order of symbols. It treats the probability of any particular
-                    symbol as independent of the symbols that precede it. That formulation is often
-                    referred to as a <i>first-order model.</i> In practice, of course, the
-                    probability of finding a character in natural language text or a value in
-                    numeric sequences is often influenced by its predecessors. For example, in
-                    languages with Latin roots, the letter ‘q’ is generally followed by the letter
-                    ‘u’. So the probability of a particular letter having the value ‘u’ varies
-                    significantly depending on whether the previous letter was a ‘q’ (question,
-                    qu’est-ce que, queso, quindici, quem,…, quod erat demonstrandum).</p>
+            <p>Since Shannon’s original publication, investigators have
+                established definitions of entropy that treat symbol sequences based on
+                conditional probability. For example, the second-order model for entropy
+                links the probability of a particular symbol to the value of the symbol
+                immediately preceding it.</p>
 
+            <p>Let
+                <img width="26" height="24" alt="P(i|j)" src="EntropyMetricForDataCompression_files/image007.png" style="vertical-align: top">
+                be the conditional probability that the present symbol is the <i>j</i>-th entry in the symbol
+                set, given that the previous symbol is the <i>i</i>-th symbol. Then the second-order entropy
+                can be computed as</p>
 
+            <img class="imageCentered" alt="Second-order entropy formula" width="268" height="63" src="EntropyMetricForDataCompression_files/EntropyFormulaSecondOrder.png">
 
-                <p>Since Shannon’s original publication, investigators have
-                    established definitions for entropy that treat symbol sequences based on
-                    conditional probability. For example, the second-order model for entropy
-                    links the probability of a particular symbol to the value of the symbol 
-                    immediately preceding it.</p>
+            <p>The second-order entropy for this document is 3.54. Higher-order computations follow the pattern shown
+                in the formula above. We can extend it to third-order entropy, where
+                <img width="37" height="24" alt="P(k|i,j)" src="EntropyMetricForDataCompression_files/image009.png" style="vertical-align: top">
+                is the conditional probability that the present
+                symbol is the <i>k</i>-th entry in the symbol set, given that the previous two symbols
+                were the <i>i</i>-th and <i>j</i>-th entries.</p>
 
+            <img class="imageCentered" alt="Third-order entropy formula" width="349" height="63" src="EntropyMetricForDataCompression_files/EntropyFormulaThirdOrder.png">
 
+            <h2 id="entropy-coding">Entropy coding, the Huffman technique, and efficient data compression</h2>
+            <p>The term <a href="https://en.wikipedia.org/wiki/Entropy_coding">entropy coding</a> refers to “any lossless data compression method
+                that attempts to approach the lower bound declared by Shannon’s source coding theorem” (Wikipedia, 2023).
+                Entropy coding techniques include Huffman coding, arithmetic coding,
+                and asymmetric numeral systems. Huffman coding is the simplest and most widely used of these.</p>
 
-                <p>Let  <img width="26" height="24" alt="P i|j" src="EntropyMetricForDataCompression_files/image007.png" style="vertical-align:top">
-                    be the conditional probability that the present symbol is the j-th entry in the symbol
-                    set given that the previous symbol is the i-th symbol. Then the second-order entropy
-                    can be computed as</p>
+            <h3 id="huffman-coding">Huffman coding</h3>
+            <p><a href="https://en.wikipedia.org/wiki/Huffman_coding">Huffman coding</a> (Huffman, 1952) uses
+                variable-length bit sequences to encode individual entries in a symbol set (alphabet, etc.).
+                The encoding for each symbol is based on the frequency of its occurrence within
+                the text. The most common symbols are assigned short sequences; less common
+                symbols are assigned longer sequences. Since Huffman coding does not consider
+                the order of symbols within a text, the first-order entropy equation is sufficient
+                to provide a lower bound for its compressed output.</p>
 
-                <img class="imageCentered" alt="Second-order entropy formula" width="268" height="63" src="EntropyMetricForDataCompression_files/EntropyFormulaSecondOrder.png">
+            <p>The Huffman coding technique can be modeled as a
+                binary tree. The process for decoding a bit sequence begins with the root node
+                of the tree and traverses left or right depending on the value of each bit in
+                the encoded sequence. When the process reaches a terminal node (a “leaf” node),
+                the symbol associated with the node is added to the decoded text.</p>
 
+            <p>Figure 1 below shows the Huffman tree constructed for the text
+                “tree.” The probabilities for the symbols are shown in the “p” column
+                of the frequency table (they are all negative powers of 2).
+                The structure of the Huffman tree is determined by the computed
+                probabilities for each symbol in the text. The letter “e” occurs most
+                frequently, so it is assigned a shorter sequence than “t” or “r.” The bit
+                sequence for the encoded text is 111000.</p>
 
-                <p>The second-order entropy for this document is 3.54.  Higher-order computations follow the pattern shown
-                    in the formula above. We can extend it for third-order entropy where
-                    <img width="37" height="24" alt="P k|i,j" src="EntropyMetricForDataCompression_files/image009.png" style="vertical-align:top">
-                    is the conditional probability that the present
-                    symbol is the k-th entry in the symbol set given that the previous two symbols
-                    were the i-th and j-th entries</p>
+            <figure>
+                <img width="518" height="304" alt="Huffman tree for the text &quot;tree&quot;" src="EntropyMetricForDataCompression_files/image011.png">
+                <figcaption>Figure 1 &ndash; Huffman tree for &quot;tree&quot; (Image source:
+                    <a href="https://huffman-coding-online.vercel.app/#encoding-tool">Huffman Coding Online</a>,
+                    Ydelo, 2021).</figcaption>
+            </figure>
 
-                <img  class="imageCentered" alt="Third-order entropy formula"  width="349" height="63" src="EntropyMetricForDataCompression_files/EntropyFormulaThirdOrder.png">
+            <h3 id="implementation-details">Implementation details and overhead</h3>
+            <p>Of course, if we wish to use Huffman coding to compress a data set, we also need
+                a method for extracting the original information later. Most Huffman compressors
+                therefore encode the structure of the Huffman tree. This requirement adds overhead to the compressed
+                product. Even after discounting that overhead, Huffman coding often does not reach the lower bound
+                implied by the first-order entropy computation. This shortfall occurs because Huffman coding
+                assigns integer code lengths, so it approximates arbitrary symbol probabilities using integer
+                lengths rather than exact probabilities. Even so, Huffman coding usually
+                performs well in practice.</p>
 
+            <p>In practice, we consider a Huffman implementation
+                efficient if it is close to the entropy bound for the source model being used.
+                One way to define efficiency is with the formula below:</p>
 
-                <h2 id="entropy-coding">Entropy coding, the Huffman technique, and efficient data compression</h2>
-                <p>The term <a href="https://en.wikipedia.org/wiki/Entropy_coding">entropy coding</a> refers to "any lossless data compression method
-                    that "attempts to approach the lower bound declared by Shannon's source coding theorem" (Wikipedia, 2023).
-                    Entropy coding techniques include Huffman coding, arithmetic coding,
-                    and asymmetric numeral systems. The simplest and most widely used of these is Huffman coding.</p>
+            <img class="imageCentered" alt="Efficiency formula" width="351" height="43" src="EntropyMetricForDataCompression_files/image015.png">
 
-                <h3 id="huffman-coding">Huffman coding</h3>
-                <p><a href="https://en.wikipedia.org/wiki/Huffman_coding">Huffman coding</a> (Huffman, 1952) uses
-                    variable-length bit sequences to encode individual entries in a symbol set (alphabet, etc.). 
-                    The encoding for each symbol is based on the frequency of its occurrence within
-                    the text.  The most common symbols are assigned short sequences. Less common
-                    symbols are assigned longer sequences.  Since Huffman coding does not consider
-                    the order of symbols within a text, the first-order entropy equation is sufficient
-                    to provide a lower bound for its compressed output.</p>
+            <p>For example, the <a href="https://github.com/gwlucastrig/gridfour">Gridfour software project</a> includes
+                an implementation of Huffman coding. To evaluate it, we exported the text for an earlier version of this document
+                to an 8-bit text file. We then ran the text through a first-order entropy
+                computation and a Huffman coding implementation, yielding the following results:</p>
 
-                <p>The Huffman coding technique can be modeled as a
-                    binary tree. The process for decoding a bit sequence begins with the root node
-                    of the tree and traverses left or right depending on the value of each bit in
-                    the encoded sequence. When the process reaches a terminal node (a “leaf” node),
-                    the symbol associated with the node is added to the decoded text.  </p>
-
-                <p>Figure 1. below shows the Huffman tree constructed for the text
-                    “tree”. The probabilities for various symbols are shown in the ‘p’ column
-                    in the frequency table (note that they are all negative powers of 2).
-                    The structure of the Huffman tree is determined based on the computed
-                    probabilities for each symbol in the text.  The letter ‘e’ occurs most
-                    frequently, so is assigned a shorter sequence than ‘t’ or ‘r’.  The bit
-                    sequence for the encoded text is 111000.</p>
-
-                <figure>
-                    <img width="518" height="304" src="EntropyMetricForDataCompression_files/image011.png">
-                    <figcaption>Figure 1 &ndash; Huffman tree for &quot;tree&quot; (Image source:
-					<a href="https://huffman-coding-online.vercel.app/#encoding-tool"> Huffman Coding Online</a>,
-					Ydelo, 2021).</figcaption>
-                </figure>
-
-
-
-                <h3 id="implementation-details">Implementation details and overhead</h3>
-                <p>Of course, if we wish to use Huffman coding to compress a data set, we will also want
-                    to have some method to extract the original information later on. So, most Huffman compressors
-                    include some method to encode the structure of the Huffman tree. This requirement adds overhead to a compressed
-                    product. Even discounting the overhead, the Huffman code often does not reach the lower-bound
-                    implied by the first-order entropy computation. This shortfall occurs because Huffman coding
-					assigns integer code lengths, so it approximates arbitrary symbol probabilities using integer
-					lengths rather than exact probabilities. The resulting approximations are limited
-					to integral powers of two (0.5, 0.25, 0.125, etc).  Even so, Huffman coding usually
-					performs well in practice.</p>
-
-                <p>In practice, we accept a Huffman implementation
-                    as efficient if it is close to the entropy bound for the source model being used.
-                    One way to define efficiency is using the formula below:</p>
-
-
-                <img  class="imageCentered" alt="Efficiency formula" width="351" height="43" src="EntropyMetricForDataCompression_files/image015.png">
-
-
-                <p>For example, the <a href="https://github.com/gwlucastrig/gridfour">Gridfour software project</a> includes
-                    an implementation of Huffman coding. To evaluate it, we exported the text for an earlier version of this document
-                    to an 8-bit text file.  Running the text through a first-order entropy
-                    computation and a Huffman coding implementation yielded the following results:</p>
-
-                <pre>
+            <pre>
     Huffman encoding
-        Length of text:       11813 bytes
-        Unique symbols in text:  88
-        Entropy:                  4.79 bits/symbol
+        Length of text:         11813 bytes
+        Unique symbols in text: 88
+        Entropy:                4.79 bits/symbol
 
-        Huffman tree overhead:     887 bytes, 10.08 bits-per-unique-symbol
+        Huffman tree overhead: 887 bytes, 10.08 bits per unique symbol
         Encoded size
             Including overhead: 4.86 bits/symbol
             Excluding overhead: 4.82 bits/symbol
 
         Efficiency
-            Including overhead:  97.6 %
-            Excluding overhead:  99.4 %
-                </pre>
+            Including overhead: 97.6%
+            Excluding overhead: 99.4%
+            </pre>
 
+            <p>For many data compression techniques, the efficiency
+                calculation is useful as a diagnostic tool. A poor efficiency rating
+                would indicate that there might be a problem with an implementation. Efficiency also
+                has the advantage of being robust with respect to the magnitude of the entropy in the source
+                data. If an implementation is suitable for a data set, even a data set with a high
+                entropy value will produce a good efficiency score.</p>
 
-                <p>For many data compression techniques, the efficiency
-                    calculation is useful as a diagnostic tool.  A poor efficiency rating would
-                    indicate that there might be a problem with an implementation.  Efficiency also
-                    has the advantage of being robust with regard to the magnitude of the entropy in the source
-                    data.  If an implementation is suitable to a data set, even a data set with a high
-                    entropy value will produce a good efficiency score. </p>
+            <h2 id="deflate">Beyond entropy coding: The Deflate algorithm</h2>
 
-                <h2 id="deflate">Beyond entropy coding: the Deflate algorithm</h2>
+            <p>Because the Huffman technique does not consider the order
+                of symbols within the text, it cannot take advantage of sequences of symbols
+                such as those described in the section on second-order entropy. More
+                recent techniques, such as Lempel-Ziv and Deflate, improve compression
+                ratios by identifying repetitive groups of symbols in a text.</p>
 
-                <p>Because the Huffman technique does not consider the order
-                    of symbols within the text, it cannot take advantage of sequences of symbols
-                    such as those described in the section on second-order entropy above.  More
-                    recent techniques, such as Lempel-Ziv and Deflate, improve data compression
-                    ratios by looking at repetitive groups of symbols occurring in a text.</p>
+            <p>The Deflate technique is used in the ZIP utility, the PNG
+                image format, and in many other software products. It usually outperforms
+                Huffman coding. In fact, the bits-per-symbol value for Deflate-compressed text is
+                often lower than the first- or second-order entropy rates. For the sample
+                text cited above, we have the following results:</p>
 
-
-                <p>The Deflate technique is used in the zip utility, the PNG
-                    image format, and in many other software products.  It usually outperforms
-                    Huffman. In fact, the bits-per-symbol value for a Deflate-compressed text is
-                    often lower than either the first or second-order entropy rates. For the sample
-                    text cited above, we have the following results:</p>
-
-                <pre>
-    First-order Entropy: 4.81
-    Second-order Entropy: 3.53
+            <pre>
+    First-order entropy: 4.81
+    Second-order entropy: 3.53
     Deflate: 3.16
-                </pre>
+            </pre>
 
+            <p>Entropy is a useful diagnostic metric for Deflate, but it is not a strict
+                lower bound for this class of compressors, because they improve on Huffman coding by
+                exploiting context and repeated patterns. The average obtained from Deflate
+                is often less than the computed first-order entropy rate. Thus, for Deflate,
+                the entropy rate does not represent a lower bound for the
+                compression technique. Even so, there is often a loose correlation between the
+                entropy of a data source and the relative size of the Deflate-compressed product.
+                The figure below compares bit rates for terrestrial elevation data from
+                the Shuttle Radar Topography Mission (NASA, 2020). The original elevation data
+                was stored as integer values in raster data files (TIFF format) without compression.
+                The Deflate technique was applied directly to the source data. Although there is not a perfect relationship between the entropy and Deflate
+                output, a general trend is clearly visible.</p>
 
-                <p>Entropy is a useful diagnostic metric for Deflate, but it is not a strict 
-				   lower bound for this class of compressors because they improve on Huffman by
-				   exploiting context and repeated patterns. In fact, the bits-per-symbol averages
-                    obtained from Deflate are often less than the computed first-order entropy rates. So, in the
-                    case of Deflate, the entropy rate does not represent a lower bound for the
-                    compression technique. Even so, there is often a loose coupling between the
-                    entropy for a data source and the relative size of the Deflate-compressed product.
-                    The figure below compares bit rates for terrestrial elevation data taken from
-                    the Shuttle Radar Topography Mission (NASA, 2020). The original elevation data
-                    was stored as integer values in raster data files (TIFF format) without data
-                    compression. The Deflate technique was applied directly on the source data. And,
-                    while there is not a perfect relationship between the entropy and Deflate
-                    output, a general trend is clearly visible.</p>
+            <figure>
+                <img width="496" height="305" alt="First-order entropy versus Deflate bits per symbol for SRTM elevation data" src="EntropyMetricForDataCompression_files/image016.png">
+                <figcaption>Figure 3 &ndash; First-order entropy versus Deflate bits per symbol for SRTM data (data source: NASA, 2020).</figcaption>
+            </figure>
 
-                <figure>
-                    <img  width="496" height="305" src="EntropyMetricForDataCompression_files/image016.png">
-                    <figcaption>Figure 3 &ndash;  First-order entropy versus Deflate bits-per-symbol for SRTM data (data source: NASA, 2020).</figcaption>
-                </figure>
+            <h1 id="conclusion">Conclusion</h1>
 
+            <p>By providing insight into the complexity of a data source,
+                the entropy metric provides a tool for evaluating the effectiveness of a data
+                compression technique. Cases where the entropy rate indicates that a data
+                compressor performs poorly may indicate opportunities for refining an algorithm
+                or investigating the correctness of a particular implementation.</p>
 
-                <h1 id="conclusion">Conclusion</h1>
+            <p>Case studies that explore how entropy relates to the compression characteristics
+                of specific data sets are provided in <a href="EntropyMetricForDataCompressionCaseStudies.html">Part II</a>
+                of this article.</p>
 
-                <p>By providing insight into the complexity of a data source,
-                    the entropy metric provides a tool for evaluating the effectiveness of a data
-                    compression technique. Cases where the entropy rate indicates that a data
-                    compressor performs poorly may indicate opportunities for refining an algorithm
-                    or investigating the correctness of a particular implementation.</p>
+            <h1 id="references">References</h1>
+            <p>Fano, R.M. (1949). <i>The Transmission of Information.</i> <i>Technical Report No. 65, Cambridge, Massachusetts:</i>
+                Research Laboratory of Electronics at MIT.</p>
+            <p>Huffman, D. (1952). A method for the construction of minimum-redundancy codes.
+                <i>Proceedings of the IRE, 40</i>(9), 1098–1101. doi:10.1109/JRPROC.1952.273898.</p>
+            <p>MIT editors. (2001, July 1). Claude Shannon: Reluctant father of the digital age. <i>MIT Technology Review.</i>
+                Retrieved from <a href="https://www.technologyreview.com/2001/07/01/235669/claude-shannon-reluctant-father-of-the-digital-age/">https://www.technologyreview.com/2001/07/01/235669/claude-shannon-reluctant-father-of-the-digital-age/</a></p>
 
-                <p>Case studies that explore how entropy relates to the compression characteristics
-                    of specific data sets are provided in <a href="EntropyMetricForDataCompressionCaseStudies.html">Part II</a>
-                    of this article.</p>
+            <p>National Aeronautics and Space Administration [NASA]. (2020). Shuttle Radar Topography Mission (SRTM).
+                Retrieved from <a href="https://www2.jpl.nasa.gov/srtm/">https://www2.jpl.nasa.gov/srtm/</a>. Data was downloaded from the
+                USGS EarthExplorer website at <a href="https://earthexplorer.usgs.gov/">https://earthexplorer.usgs.gov/</a>.</p>
 
-                <h1 id="references">References</h1>
-                <p>Fano, R.M. (1949). The transmission of information.  <i>Technical Report No. 65. Cambridge (Mass.)</i>, 
-				USA: Research Laboratory of Electronics at MIT.</p>
-                <p>Huffman, D. (1952). A method for the construction of minimum-redundancy Codes. 
-				<i>Proceedings of the IRE. 40 (9)</i>: 1098–1101. doi:10.1109/JRPROC.1952.273898.</p>
-                <p>MIT editors. (2001, July 1). Claude Shannon: reluctant father of the digital age. <i>MIT Technology Review</i>.
-				Accessed from https://www.technologyreview.com/2001/07/01/235669/claude-shannon-reluctant-father-of-the-digital-age/</p>
-				
-                <p>National Aeronautics and Space Administration [NASA]. (2020). Shuttle Radar Topography Mission (SRTM)
-				 https://www2.jpl.nasa.gov/srtm/ Data was downloaded from the USGS Earth Explorer web site at
-				 https://earthexplorer.usgs.gov/.</p>
-				
-				<p>Shannon, C. (1948). A mathematical theory of communication (PDF). <i>Bell System Technical Journal. 27 (3)</i>: 
-	               379–423. doi:10.1002/j.1538-7305.1948.tb01338.x. hdl:11858/00-001M-0000-002C-4314-2.
-                   Reprint with corrections hosted by the Harvard University Mathematics Department at
-                   <a href="https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf">
-                   https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf</a> (accessed November 2024).</p>
-				   
-			    <p>Soni, J., & Goodman, R. (2017). <i>A mind at play: how Claude Shannon invented the information age</i> 
-				(First Simon & Schuster hardcover edition.). Simon & Schuster.</p>
-                <p>Starmer, J. [Stat Quest] (2024). <i>Entropy (for Data Science): Clearly Explained!!!</i> [Video].
-				YouTube. https://www.youtube.com/watch?v=YtebGVx-Fxw</p>
-                <p>Wikipedia contributors. (2023, November 15). Entropy coding. In Wikipedia, The Free Encyclopedia.
-				Retrieved 18:06, November 27, 2024, from https://en.wikipedia.org/w/index.php?title=Entropy_coding&oldid=1185288022</p>
-                <p>Wikipedia contributors. (2024a, October 3). Josiah Willard Gibbs. In <i>Wikipedia, The Free Encyclopedia.</i> 
-				Retrieved 17:02, October 15, 2024, from https://en.wikipedia.org/w/index.php?title=Josiah_Willard_Gibbs&oldid=1249234374</p>
-                <p>Wikipedia contributors. (2024b, October 14). Huffman coding. <i>In Wikipedia, The Free Encyclopedia.</i> 
-				Retrieved 18:03, October 14, 2024, from https://en.wikipedia.org/w/index.php?title=Huffman_coding&oldid=1245054267</p>
-                <p>Wikipedia contributors. (2024c, May 2). Shannon's source coding theorem. In <i>Wikipedia, The Free Encyclopedia.</i> 
-				Retrieved 13:01, October 3, 2024, from https://en.wikipedia.org/w/index.php?title=Shannon%27s_source_coding_theorem&oldid=1221844320 </p>
-                <p>Ydelo, A. (2021). Huffman coding online (Web Page).  Accessed October 14 from https://huffman-coding-online.vercel.app</p>
+            <p>Shannon, C. (1948). A mathematical theory of communication (PDF). <i>Bell System Technical Journal, 27</i>(3),
+                379–423. doi:10.1002/j.1538-7305.1948.tb01338.x. hdl:11858/00-001M-0000-002C-4314-2.
+                Reprint with corrections hosted by the Harvard University Mathematics Department at
+                <a href="https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf">https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf</a>
+                (accessed November 2024).</p>
 
-
-
-
-            </div>
+            <p>Soni, J., &amp; Goodman, R. (2017). <i>A mind at play: How Claude Shannon invented the information age</i>
+                (First Simon &amp; Schuster hardcover edition). Simon &amp; Schuster.</p>
+            <p>Starmer, J. [Stat Quest] (2024). <i>Entropy (for Data Science): Clearly Explained!!!</i> [Video].
+                YouTube. <a href="https://www.youtube.com/watch?v=YtebGVx-Fxw">https://www.youtube.com/watch?v=YtebGVx-Fxw</a></p>
+            <p>Wikipedia contributors. (2023, November 15). Entropy coding. <i>Wikipedia, the free encyclopedia.</i>
+                Retrieved 18:06, November 27, 2024, from <a href="https://en.wikipedia.org/w/index.php?title=Entropy_coding&amp;oldid=1185288022">https://en.wikipedia.org/w/index.php?title=Entropy_coding&amp;oldid=1185288022</a></p>
+            <p>Wikipedia contributors. (2024a, October 3). Josiah Willard Gibbs. <i>Wikipedia, the free encyclopedia.</i>
+                Retrieved 17:02, October 15, 2024, from <a href="https://en.wikipedia.org/w/index.php?title=Josiah_Willard_Gibbs&amp;oldid=1249234374">https://en.wikipedia.org/w/index.php?title=Josiah_Willard_Gibbs&amp;oldid=1249234374</a></p>
+            <p>Wikipedia contributors. (2024b, October 14). Huffman coding. <i>Wikipedia, the free encyclopedia.</i>
+                Retrieved 18:03, October 14, 2024, from <a href="https://en.wikipedia.org/w/index.php?title=Huffman_coding&amp;oldid=1245054267">https://en.wikipedia.org/w/index.php?title=Huffman_coding&amp;oldid=1245054267</a></p>
+            <p>Wikipedia contributors. (2024c, May 2). Shannon’s source coding theorem. <i>Wikipedia, the free encyclopedia.</i>
+                Retrieved 13:01, October 3, 2024, from <a href="https://en.wikipedia.org/w/index.php?title=Shannon%27s_source_coding_theorem&amp;oldid=1221844320">https://en.wikipedia.org/w/index.php?title=Shannon%27s_source_coding_theorem&amp;oldid=1221844320</a></p>
+            <p>Ydelo, A. (2021). <i>Huffman coding online</i> (web page). Accessed October 14 from
+                <a href="https://huffman-coding-online.vercel.app">https://huffman-coding-online.vercel.app</a></p>
         </div>
-    </body>
-
+    </div>
+</body>
 </html>
