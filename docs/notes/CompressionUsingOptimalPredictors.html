@@ -3,7 +3,7 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Lossless Compression for Raster Data using Optimal Predictors</title>
+        <title>Lossless compression for raster data using optimal predictors</title>
         <link rel="stylesheet" href="css/text.css" >
         <link rel="stylesheet" href="css/layout.css" >
     </head>
@@ -17,7 +17,7 @@
                     <li>|</li>
                     <li><a href="https://github.com/gwlucastrig/gridfour">Code (GitHub)</a></li>
                     <li>|</li>
-                    <li><a href="https://gwlucastrig.github.io/GridfourDocs/notes/index.html">Project Notes</a></li>
+                    <li><a href="https://gwlucastrig.github.io/GridfourDocs/notes/index.html">Project notes</a></li>
                     <li>|</li>
                 </ul>
             </div>
@@ -26,27 +26,27 @@
 
 			<div class="titleblock">
 				<p class="blocktitle">
-					Lossless compression for raster data using Optimal Predictors
+					Lossless compression for raster data using optimal predictors
 				</p>
 				<p class="blockauthor">by G.W. Lucas<br>Posted June 2022.</p>
 			</div>
 
                 <h1>Introduction</h1>
-                <p>The method of Optimal Predictors is a lossless data compression technique that
+                <p>The method of optimal predictors is a lossless data compression technique that
                     offers good compression ratios and good data-access speeds.
-                    Although the Optimal Predictors algorithm was described by Smith and Lewis in 1994, it has been
+                    Although the optimal predictors algorithm was described by Smith and Lewis in 1994, it has been
                     largely overshadowed by lossy techniques based on wavelets or the discrete
-                    cosine transform. But because it is lossless, the Optimal Predictor technique
+                    cosine transform. But because it is lossless, the optimal predictor technique
                     has the advantage of preserving the exact values provided by its input data. This feature
-                    makes Optimal Predictors suitable for archival, reference, and data-distribution
+                    makes optimal predictors suitable for archival, reference, and data-distribution
                     applications. The technique also has the attractive characteristic of requiring
                     a light processing load.</p>
 
-                <p>This article describes the Optimal Predictors technique and provides test
+                <p>This article describes the optimal predictors technique and provides test
                     results from an implementation created for the Gridfour software project.
                     Although the focus of this article is on the technique itself, the Gridfour module
                     serves as an example of how to address some of the practical considerations
-                    involved in its implementation. By including a working demonstration of Optimal Predictors
+                    involved in its implementation. By including a working demonstration of optimal predictors
                     as part of its software library, the Gridfour project hopes to direct some overdue attention
                     to this under appreciated technique.</p>
 
@@ -58,46 +58,46 @@
                     for data compression (see Kidner &#38; Smith, 2003).</p>
 
                 <h2>How this article is organized</h2>
-                <p>This article is organized into three parts. The first part discusses the Optimal Predictor
+                <p>This article is organized into three parts. The first part discusses the optimal predictor
                     technique itself. The second discusses implementation details for a Java-based API
                     that is available through the Gridfour Software Project. One of the goals of the
                     Gridfour project is to explore data compression techniques for raster (grid) based data sources.
                     To that end, we have created a software library called GVRS that provides a testbed for
                     experimenting with compression techniques. While the second part of this article does
-                    touch on GVRS, the focus of these notes is the Optimal Predictor technique itself.
+                    touch on GVRS, the focus of these notes is the optimal predictor technique itself.
                     Therefore, I've tried to limit the discussion of Gridfour-specific elements to those
-                    details that relate directly to creating a viable Optimal Predictor implementation.
+                    details that relate directly to creating a viable optimal predictor implementation.
                     Part 3 of the article concludes with a brief note on ideas for future work.</p>
 
-                <p>For brevity, this article will sometimes refer to the Optimal Predictor technique
-                    and its Gridfour implementation using the acronym LSOP for "Lewis-Smith Optimal Predictors".</p>
+                <p>For brevity, this article will sometimes refer to the optimal predictor technique
+                    and its Gridfour implementation using the acronym LSOP for "Lewis-Smith optimal predictors".</p>
 
                 <p>If you prefer, you can jump to the sections of interest using the following links.</p>
                 <ul>
-                    <li><a class="box-link" href="#Part_1">Part 1: Optimal Predictors</a>
+                    <li><a class="box-link" href="#Part_1">Part 1: Optimal predictors</a>
                         <ul>
                             <li><a class="box-link" href="#performance">Performance:</a>
-                                Indicates the performance you can expect using Optimal Predictors.</li>
+                                Indicates the performance you can expect using optimal predictors.</li>
                             <li><a class="box-link" href="#theory">How it works:</a>
                                 Provides background concepts and theory for the technique.</li>
                         </ul>
                     </li>
-                    <li><a class="box-link" href="#Part_2">Part 2: Implementation Details</a>
+                    <li><a class="box-link" href="#Part_2">Part 2: Implementation details</a>
                         <ul>
-                            <li><a class="box-link" href="#design-and-layout">Design Choices and Storage Layout:</a>
+                            <li><a class="box-link" href="#design-and-layout">Design choices and storage layout:</a>
                                 Describes the geometry used for the predictor and shows how storage elements are configured
                                 in the output data encoding.</li>
-                            <li><a class="box-link" href="#floating-point">Floating-point Operations:</a>
+                            <li><a class="box-link" href="#floating-point">Floating-point operations:</a>
                                 Discusses how floating-point operations are implemented to ensure numeric stability and
                                 portability across different programming languages and operating systems.</li>
                         </ul>
                     </li>
-                    <li><a class="box-link" href="#Part_3">Part 3: Future Work</a></li>
+                    <li><a class="box-link" href="#Part_3">Part 3: Future work</a></li>
                     <li><a class="box-link" href="#references">References</a></li>
                 </ul>
 
                 <a id="Part_1"><br></a>
-                <h1>Part 1: Optimal Predictors</h1>
+                <h1>Part 1: Optimal predictors</h1>
 
                 <h2 id="predictors">Predictors and data compression</h2>
                 <p>The idea of using a predictor to improve data compression is a well known concept.
@@ -114,18 +114,18 @@
                     we don't store the actual data, but rather a set of prediction parameters (to drive
                     the prediction function) and its associated correction factors.</p>
 
-                <p>Before we introduced Optimal Predictors to the Gridfour software library, it already
+                <p>Before we introduced optimal predictors to the Gridfour software library, it already
                     included three simpler predictors: Differencing, Linear, and Triangle. These were described
                     in an earlier article (see <a href="https://gwlucastrig.github.io/GridfourDocs/notes/GridfourDataCompressionAlgorithms.html">Lucas, 2019</a>).
-                    While the library still includes these legacy predictors, the Optimal Predictor method usually yields
+                    While the library still includes these legacy predictors, the optimal predictor method usually yields
                     better results.</p>
 
                 <h2 id="performance">Performance</h2>
                 <p>There are two factors to consider when assessing the performance of a data compression technique:
-                    compression ratios and access speed. Since the motivation for implementing Optimal Predictors
+                    compression ratios and access speed. Since the motivation for implementing optimal predictors
                     was to improve the data compression ratios for the Gridfour library, we will begin with that.</p>
 
-                <p>To assess the data-compression performance of the Optimal Predictors implementation, I tested three
+                <p>To assess the data-compression performance of the optimal predictors implementation, I tested three
                     Digital Elevation Models (DEMs). The first two, ETOPO1 and GEBCO 2020 give global-scale elevation data with a grid spacing
                     of 1 minute of arc (about 1855 meters between points at the equator) and 15 seconds of arc
                     (about 463 meters between points) respectively. Both of these products were compiled from
@@ -138,7 +138,7 @@
                     the ETOPO1 and GEBCO 2020 data sets and an SRTM file. Storage sizes are given in bits per sample (bps).
                     The SRTM file gives elevation data over a one-degree square area that includes the city
                     of Paducah, Kentucky (KY) USA. That particular sample was selected because its local terrain
-                    was sufficiently varied to fully exercise the Optimal Predictor algorithm, but not so radical as to
+                    was sufficiently varied to fully exercise the optimal predictor algorithm, but not so radical as to
                     produce atypical results. The Paducah sample was also featured in Kidner &#38; Smith's 2003 overview paper.
                     The earlier work provided a useful basis of comparison for evaluating the Gridfour results
                     during our investigation</p>
@@ -147,8 +147,8 @@
                     <thead>
                         <tr>
                             <th>Product</th>
-                            <th>Grid Spacing</th>
-                            <th>Cells in Grid</th>
+                            <th>Grid spacing</th>
+                            <th>Cells in grid</th>
                             <th>Uncompressed</th>
                             <th>LSOP</th>
                             <th>Reduction</th>
@@ -158,7 +158,7 @@
                         <tr>
                             <td> ETOPO1</td>
                             <td>1 minute of arc</td>
-                            <td>233 Million</td>
+                            <td>233 million</td>
                             <td>16 bps</td>
                             <td>3.66 bps</td>
                             <td>22 %</td>
@@ -166,7 +166,7 @@
                         <tr>
                             <td>GEBCO 2020 </td>
                             <td>15 seconds of arc </td>
-                            <td>3.7 Billion</td>
+                            <td>3.7 billion</td>
                             <td>16 bps </td>
                             <td>2.87 bps</td>
                             <td>18 %</td>
@@ -175,7 +175,7 @@
                         <tr>
                             <td>SRTM (Paducah, KY)</td>
                             <td>1 second of arc </td>
-                            <td>12.9 Million</td>
+                            <td>12.9 million</td>
                             <td>16 bps </td>
                             <td>1.92 bps</td>
                             <td>12 %</td>
@@ -189,7 +189,7 @@
                     given above, the partitioning scheme was specified to use tiles 120 rows high and 240 columns wide.
                     Each tile is compressed independently. When a tile is compressed, the Gridfour library uses a <i>brute force</i>
                     method for compressing the data: it reduces the tile using each of the three legacy predictors
-                    (Differencing, Linear, and Triangle) and the new Optimal Predictors method. Then, it chooses the one
+                    (Differencing, Linear, and Triangle) and the new optimal predictors method. Then, it chooses the one
                     that produces the best results. As part of this process, the prediction residuals are compressed using either
                     Huffman coding or the Deflate algorithm. The compressed
                     sizes are compared and the combination that produces the best results is used to store data to
@@ -201,10 +201,10 @@
                     methods, LSOP did not offer a significant advantage. Thus, the choice of predictor
                     reflected the nature of the data. The LSOP predictor
                     proved to be the most effective predictor in 90.1 % of the tiles for ETOPO1 and 53.7 % of the tiles for GEBCO_2020.
-                    For SRTM, the method of Optimal Predictors was used in almost all cases</p>
+                    For SRTM, the method of optimal predictors was used in almost all cases</p>
 
                 <h3>Total reduction for storage size</h3>
-                <p>The table above showed the savings when the supplemental Optimal Predictors technique was
+                <p>The table above showed the savings when the supplemental optimal predictors technique was
                     added to the standard suite of predictors used to compress data in the Gridfour system.
                     But you may be wondering how well the Gridfour system does overall when compressing files.
                     The table below shows the results for the three example products. I do, however, have
@@ -218,24 +218,24 @@
                     <thead>
                         <tr>
                             <th>Product</th>
-                            <th>Grid Dimensions</th>
+                            <th>Grid dimensions</th>
                             <th># Values</th>
-                            <th>Source Size</th>
-                            <th>Compressed Size</th>
+                            <th>Source size</th>
+                            <th>Compressed size</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr>
                             <td>ETOPO1</td>
                             <td>10800 x 21600</td>
-                            <td>&#62;233 Million</td>
+                            <td>&#62;233 million</td>
                             <td>446.3 MB (890.1 MB)</td>
                             <td>101.63 MB (22.84%)</td>
                         </tr>
                         <tr>
                             <td>GEBCO 2020</td>
                             <td>43200 x 86400</td>
-                            <td>&#62;3.7 Billion</td>
+                            <td>&#62;3.7 billion</td>
                             <td>7119.1 MB </td>
                             <td>1279.06 MB (17.97 %)</td>
                         </tr>
@@ -252,7 +252,7 @@
 
                 <p>One of the trends that is apparent in the tables above is that data sets with denser grid tend
                     to compress more readily than those with a coarser grid. In general, when grid points are closer together
-                    in space, there is more correlation between adjacent samples and the Optimal Predictor
+                    in space, there is more correlation between adjacent samples and the optimal predictor
                     technique is better able to predict the value of neighboring samples.
                     Better predictions result in small residuals (errors).
                     And smaller residuals tend to improve compression ratios.</p>
@@ -266,7 +266,7 @@
 
                 <h3>Compressibility for high-density data from the SRTM survey</h3>
 
-                <p>I will conclude the discussion of the Optimal Predictor's performance with a little more
+                <p>I will conclude the discussion of the optimal predictor's performance with a little more
                     detail about the SRTM data set. In 2000, NASA's Shuttle Radar Topography Mission (SRTM)
                     collected elevation data for much of the world using a sophisticated synthetic aperture radar apparatus.
                     NASA and the U.S. government have generously provided the results of this survey for international public use
@@ -282,7 +282,7 @@
                     below are labeled with the names of places that lie within their 1-degree areas of
                     coverage. The degree to which SRTM data compresses depends
                     on the variability of the source data. But for many of the sample files, the
-                    method of Optimal Predictors achieves better than a 8-to-1 reduction in the size
+                    method of optimal predictors achieves better than a 8-to-1 reduction in the size
                     of the data set.</p>
 
 
@@ -323,7 +323,7 @@
                     in an effort to improve access speeds. When the work is completed,
                     the relevant techniques will be discussed in future versions of this article.
                     For the present, the primary concern of this article is the effectiveness of the
-                    Optimal Predictor algorithm for the reduction of data storage size.</p>
+                    optimal predictor algorithm for the reduction of data storage size.</p>
 
 
                 <h2 id="theory">How it works</h2>
@@ -348,7 +348,7 @@
                     and identify parameters for a predictor that were optimal in the sense that the mean error
                     of the residuals tended to zero. This feature led to output data set with statistical properties
                     that made it well suited to data compression by conventional techniques such as Huffman coding or Deflate.
-                    To see how Smith and Lewis’ Optimal Predictors work, we will begin with a simpler technique,
+                    To see how Smith and Lewis’ optimal predictors work, we will begin with a simpler technique,
                     the Triangle Predictor, which was introduced by Kidner and Smith in 1993.</p>
 
                 <h3>The triangle predictor</h3>
@@ -413,12 +413,12 @@
                     technique by permitting the specification of one or more constraints
                     on the minimization result. The method makes a tradeoff, permitting the overall sum of the squared errors
                     to increase slightly but guaranteeing that the constraint condition is met by the solution.
-                    In the case of the Optimal Predictors technique, Smith and Lewis specified the constraint condition
+                    In the case of the optimal predictors technique, Smith and Lewis specified the constraint condition
                     that the mean error for the predictors must equal zero</p>
 
                 <img alt="Mean error" src="images/OptimalPredictors/image011.png" >
 
-                <p>This additional constraint is the key to the success of the Optimal Predictors method.
+                <p>This additional constraint is the key to the success of the optimal predictors method.
                     While Ordinary Least Squares minimizes the overall sum of the squared errors,
                     there is no requirement that the mean error it produces is zero.
                     In fact, for the Least Squares method, the mean error is often <i>not</i> zero.
@@ -444,14 +444,14 @@
                     for residuals. The Huffman coding for such a data set will produce a relatively
                     small reduction in storage size.</p>
 
-                <p>Now, suppose that using Optimal Predictors, we develop a set of predictor
+                <p>Now, suppose that using optimal predictors, we develop a set of predictor
                     coefficients that produces an average error of zero. In that case, the number
                     of residuals with a value of zero will be larger than those with a value of one.
-                    So we see that the output from Optimal Predictors is better suited for the
+                    So we see that the output from optimal predictors is better suited for the
                     Huffman encoding than the output from Ordinary Least Squares.</p>
 
-                <h3>Configuration and performance of Optimal Predictors</h3>
-                <p>In addition to the three-coefficient Optimal Predictor described above, Smith and Lewis also implemented an
+                <h3>Configuration and performance of optimal predictors</h3>
+                <p>In addition to the three-coefficient optimal predictor described above, Smith and Lewis also implemented an
                     eight-coefficient variation. Later, Kidner &#38; Smith added 12 and 24-coefficient variations.
                     The layout for these predictors is shown below.</p>
 
@@ -503,7 +503,7 @@
                     </tbody>
                 </table>
 
-                <p>When I discussed the ideas behind the Optimal Predictor method, I mentioned that the constraint
+                <p>When I discussed the ideas behind the optimal predictor method, I mentioned that the constraint
                     applied for the Lagrange Multipliers derivation was that the mean error would be zero.
                     Looking at the values in the table above, we see that the mean error is small, but non-zero.
                     The reason for this is that the predictor coefficients derived by the code are stored in the
@@ -513,7 +513,7 @@
                     As a result, the mean error accumulates a slight offset over the course of being applied
                     over the full collection of samples.</p>
 
-                <p>Note also that as the density of the samples increases, and the Optimal Predictor becomes
+                <p>Note also that as the density of the samples increases, and the optimal predictor becomes
                     more successful, the percent of samples with zero-valued residuals also increases. As this happens
                     the statistical frequency for residuals tends to strongly favor the value zero. For Huffman
                     coding, this preponderance of zero residuals leads to a shorter coding sequence for the residuals.
@@ -526,8 +526,8 @@
 
 
 
-                <h3>Derivation for Optimal Predictors</h3>
-                <p>The equations and derivation for Optimal Predictors using Lagrange Multipliers is
+                <h3>Derivation for optimal predictors</h3>
+                <p>The equations and derivation for optimal predictors using Lagrange Multipliers is
                     discussed in detail in <a href="https://cartogis.org/docs/proceedings/archive/auto-carto-11/pdf/optimal-predictors-for-the-data-compression-of-digital-elevation-models-using-the-method-of-lagrange-multipliers.pdf">Lewis &#38; Smith (1993).</a>
 
                     <a id="Part_2" ><br></a>
@@ -535,7 +535,7 @@
 
                 <h2>Modules and dependencies in the Java implementation</h2>
                 <p>The current implementation policy for the Gridfour project is to ensure that the <i>core</i> Gridfour module (GridfourCore.jar)
-                    has no external dependencies beyond the standard Java API. Determining coefficients for a 12-coefficient Optimal Predictor
+                    has no external dependencies beyond the standard Java API. Determining coefficients for a 12-coefficient optimal predictor
                     requires solving a system of 13 linear equations. The linear algebra and matrix operations required to find
                     such a solution are not supported by the standard Java API. To perform these operations, the LSOP implementation
                     required that the core module incorporate a small number of classes from the public-domain
@@ -550,7 +550,7 @@
 
                 <img alt="Layout for neighbor values" src="images/OptimalPredictors/SLGrid_12x12.png" >
 
-                <p>One issue when working with any of the Optimal Predictor patterns is that they cannot be used to populate all
+                <p>One issue when working with any of the optimal predictor patterns is that they cannot be used to populate all
                     the cells in the grid. For example, to compute the value at the prediction point P, the 12-coefficient
                     pattern requires that there be two columns of populated cells to the left of P. But the first column in the
                     grid does not have <i>any</i> populated cells to its left. And the second column only has one. So values for
@@ -562,15 +562,15 @@
                     As the figure illustrates, the predictor can be moved to a variety of positions in the grid,
                     but there are no valid positions that would allow the predictor to compute points
                     in the uncovered regions. The two columns on the left, two rows on the bottom,
-                    and two columns to the right are all uncovered. Therefore, an implementation of Optimal Predictors
+                    and two columns to the right are all uncovered. Therefore, an implementation of optimal predictors
                     must include alternate logic to pre-populate those cells before applying the 12-coefficient predictor.</p>
 
                 <img alt="Uncovered cells" src="images/OptimalPredictors/SLGrid_CoveredAndUncoveredCells.png" >
 
                 <p>The Gridfour implementation of the Smith and Lewis algorithm begins processing using
                     its simpler predictors to prepopulate the first two rows and first two columns of the grid.
-                    It then applies Optimal Predictors to populate the interior. The last two columns
-                    in the grid are also uncovered. So as each row is processed using Optimal Predictors,
+                    It then applies optimal predictors to populate the interior. The last two columns
+                    in the grid are also uncovered. So as each row is processed using optimal predictors,
                     the last two columns in that row are processed using the Triangle Predictor.
                     The steps are as follows:</p>
                 <ol>
@@ -580,15 +580,15 @@
                         The Triangle predictor itself requires an initialization, which is why the first step
                         in the process depends on the Differencing predictor to populate the first row and column</li>
                     <li>The Triangle predictor is used to finish the last two columns
-                        of the grid (which were not covered by the Optimal Predictor).</li>
-                    <li>The Optimal Predictor is used to populate the interior of the grid.</li>
+                        of the grid (which were not covered by the optimal predictor).</li>
+                    <li>The optimal predictor is used to populate the interior of the grid.</li>
                 </ol>
 
                 <p>Conventional compression techniques such as Huffman Coding and the Deflate algorithm
                     use information about the statistical properties of the source data to identify redundancy
                     and encode it in a more compact form. Because the two subdomains of the grid
                     (the edge region and the interior) are processed using different predictors, their
-                    statistical properties are often quite different. While developing the Optimal Predictor
+                    statistical properties are often quite different. While developing the optimal predictor
                     code, I tested a variety of data products and confirmed that compressing the
                     two sets of residuals separately almost always improved the overall reduction
                     compared to compressing them as a single group.</p>
@@ -660,19 +660,19 @@
                     One of the most important considerations in the design of the GVRS file format is that data created on one
                     system, or in one development environment (Java, C/C++, .NET, etc.), can be accessed by software
                     running on another. In order to support that goal, it is essential that the floating-point
-                    arithmetic needed for the Optimal Predictor be reproducible in a consistent manner.</p>
+                    arithmetic needed for the optimal predictor be reproducible in a consistent manner.</p>
 
                 <p>In order to ensure consistency, LSOP uses 4-byte, single-precision floating point arithmetic for
-                    its predictor. The Java classes related to Optimal Predictors are implemented using Java's <i>strictfp</i>
+                    its predictor. The Java classes related to optimal predictors are implemented using Java's <i>strictfp</i>
 					keyword.<sup><a href="#note1">[1]</a></sup>
                     All floating-point to integer conversions are all performed using Java's StrictMath.round() function.
                     Similar capabilities are available for most modern development environments and programming languages.</p>
 
 
-                <h3>Configuring a file to use Optimal Predictors</h3>
+                <h3>Configuring a file to use optimal predictors</h3>
                 <p>During construction of a GVRS file, the parameters for a file are specified using the GvrsFileSpecification class
                     (see <a href="https://github.com/gwlucastrig/gridfour/wiki/How-to-Package-Data-Using-the-GVRS-Library">How to Package Data Using the GVRS Library</a>).
-                    A Java application can specify the use of the Optimal Predictors compressor, using the approach shown in the
+                    A Java application can specify the use of the optimal predictors compressor, using the approach shown in the
                     following code snippet:</p>
 
                 <pre>
@@ -692,11 +692,11 @@
 
                 <a id="Part_3"><br></a>
                 <h1>Future work</h1>
-                <p>Future work on Optimal Predictors would include potential improvements to the compression
+                <p>Future work on optimal predictors would include potential improvements to the compression
                     ratios as well as speed improvements for the decoding modules.</p>
 
                 <h2>The 24-point predictor</h2>
-                <p>Kidner and Smith (2003) reported that the 24-point variation of the Optimal Predictor (see above)
+                <p>Kidner and Smith (2003) reported that the 24-point variation of the optimal predictor (see above)
                     usually produced better compression ratios than the 12-point variation used for the Gridfour Project.
                     At this time, I have not implemented the 24-point variation. Clearly, the inclusion of additional
                     sample points would lead to a more successful predictor. It is, however, possible that the reduction
@@ -717,7 +717,7 @@
                     frequencies, with common symbols being represented by fewer bytes than rare ones (Gibbons, 2019).
                 </p>
                 <p>
-                    To compress raster data, the Optimal Predictor produces a set of residuals that are passed to a
+                    To compress raster data, the optimal predictor produces a set of residuals that are passed to a
                     conventional data compression tool for final reduction. Testing reveals that the most successful
                     compressors tend to be the entropy-based Huffman coding. There are at least two other entropy encoders
                     that often achieve better compression ratios than Huffman: arithmetic coding and range-based Asymmetric Numeral Systems
@@ -765,7 +765,7 @@
                     capability for evaluating the potential for a rANS alternative to Huffman.</p>
 
                 <p>To evaluate rANS, I used the ETOPO1 data set with a 90-by-120 raster tile size, using the 12-point
-                    Optimal Predictor. I restricted the test to only those tiles where Huffman coding was the preferred method
+                    optimal predictor. I restricted the test to only those tiles where Huffman coding was the preferred method
                     of encoding (those tiles where Huffman worked better than Deflate). Processing times for the two compressors
                     were roughly the same.</p>
 
@@ -805,7 +805,7 @@
                 <p>Kidner, David &#38; Smith, Derek. (2003). "Advances in the data compression of digital elevation models".<br>
                     <i>Computers &#38; Geosciences. 29. 985-1002.</i></p>
 
-                <p>Lewis, M., &#38; Smith, D.H. (1993). "Optimal Predictors for the data compression of digital
+                <p>Lewis, M., &#38; Smith, D.H. (1993). "Optimal predictors for the data compression of digital
                     elevation models using the method of Lagrange multipliers". In <i>Auto-Carto XI Proceedings of the
                         International Symposium on Computer-Assisted Cartography</i>, Oct 30-Nov 1, 1993. PDF document accessed
                     August, 2020 from
@@ -822,7 +822,7 @@
 				<i>JAMA: A Java Matrix Package</i>. Accessed December 2020 from
                     <a href="https://math.nist.gov/javanumerics/jama/">https://math.nist.gov/javanumerics/jama/</a></p>
 
-                <p>Patterson, Tom. (2020). <i>100-meter Natural Earth Map Data</i>.
+                <p>Patterson, Tom. (2020). <i>100-meter Natural Earth map data</i>.
 				Accessed September 2020 from <a href="http://shadedrelief.com/NE_100m/">http://shadedrelief.com/NE_100m/</a></p>
 
                 <p>Project Nayuki. (2020). <i>Reference arithmetic coding</i>.
@@ -831,7 +831,7 @@
                 <p>Shannon, C.E., &#38; Weaver, W. (1949). <i>The mathematical theory of communication.</i>
 				Urbana: University of Illinois Press.</p>
 
-                <p>Smith, Derek H., &#38; Lewis, Michael. (1994). Optimal Predictors for compression of digital elevation models.<br>
+                <p>Smith, Derek H., &#38; Lewis, Michael. (1994). Optimal predictors for compression of digital elevation models.<br>
                     <i>Computers &#38; Geosciences, Volume 20, Issues 7-8,</i> August-October 1994, 1137-1141
                 </p>
 
