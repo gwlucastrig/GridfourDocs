@@ -3,7 +3,7 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>How to Read a NetCDF File</title>
+        <title>How to read a NetCDF file</title>
         <link rel="stylesheet" href="../css/text.css" />
         <link rel="stylesheet" href="../css/layout.css" />
     </head>
@@ -17,7 +17,7 @@
                     <li>|</li>
                     <li><a href="https://github.com/gwlucastrig/gridfour">Code (Github)</a></li>
                     <li>|</li>
-                    <li><a href="https://gwlucastrig.github.io/GridfourDocs/notes/index.html">Project Notes</a></li>
+                    <li><a href="https://gwlucastrig.github.io/GridfourDocs/notes/index.html">Project notes</a></li>
                     <li>|</li>
                 </ul>
                 <p>&nbsp;</p>
@@ -27,7 +27,7 @@
 
 				<div class="titleblock">
 					<p class="blocktitle">
-						How to Read Data from a NetCDF File
+						How to read data from a NetCDF file
 					</p>
 					<p class="blockauthor">by The Gridfour Software Project<br>Posted January 2022.</p>
 				</div>
@@ -83,7 +83,8 @@
                     custom exceptions (with a few exceptions), so exception-handling code for NetCDF
                     is largely the same as for any Java file-based API. For simplicity, the code snippets
                     in this article omit the exception-handling elements.</p>
-                <h2 id="reading-the-data">Reading the Data</h2>
+					
+                <h2 id="reading-the-data">Reading the data</h2>
                 <p>Having opened the file, it's time for the ExtractData application to extract content.
                     The primary mechanism for accessing information in a NetCDF file is through the use
                     of a Java class named <em>Variable</em>.  The example below obtains a list of all the
@@ -203,7 +204,8 @@
                     XML attribute provides supplemental or descriptive data for the XML element that includes it,
                     a NetCDF attribute provides supplemental or descriptive data for the Variable to which
                     it belongs.</p>
-                <h2 id="extracting-the-grid-data-from-the-raster-variable">Extracting the Grid Data from the Raster Variable</h2>
+					
+                <h2 id="extracting-the-grid-data-from-the-raster-variable">Extracting the grid data from the raster variable</h2>
                 <p>For the ExtractData demonstration application, I wanted to produce a result
                     that would indicate whether the data had been extracted correctly. And it seemed
                     like an output image would be a good indicator of success. So the ExtractDemo
@@ -326,7 +328,7 @@
                     <figcaption>Shaded-relief rendering derived from elevation and bathymetry data (Data source GEBCO, 2019)</figcaption>
                 </figure>
 
-                <h2 id="the-chunk-size">The Chunk Size</h2>
+                <h2 id="the-chunk-size">The chunk size</h2>
                 <p>If you look at the output from the toString() method for the elevation Variable
                     used for GEBCO 2019, you see that it includes an attribute called &quot;chunk size&quot;.</p>
                 <pre>
@@ -384,7 +386,7 @@
                     the design of the data product and activate caches when necessary,
                     the NetCDF API should provide acceptable performance for most applications.</p>
 
-                <h1 id="an-extra">An Extra: How Much Water is in the World's Oceans?</h1>
+                <h1 id="an-extra">An extra: How much water is in the Earth's cceans?</h1>
                 <p>Given that we have two excellent global bathymetry products at our disposal,
                     I thought it would be interesting to do something with that data.
                     Did you every wonder how much water is in the world's oceans? Having data
@@ -413,17 +415,17 @@
                     </thead>
                     <tbody>
                         <tr>
-                            <td>Ocean Volume</td>
+                            <td>Ocean volume</td>
                             <td>1334139199 km<sup>3</sup></td>
                             <td>1336850835 km<sup>3</sup></td>
                         </tr>
                         <tr>
-                            <td>Surface Area</td>
+                            <td>Surface area</td>
                             <td>361782018 km<sup>2</sup></td>
                             <td>361747563 km<sup>2</sup></td>
                         </tr>
                         <tr>
-                            <td>Avg. Depth</td>
+                            <td>Avgerage depth</td>
                             <td>3435 m</td>
                             <td>3448 m</td>
                         </tr>
