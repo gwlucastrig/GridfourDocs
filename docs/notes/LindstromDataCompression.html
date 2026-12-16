@@ -63,9 +63,9 @@
 
                 <div class="titleblock">
                     <p class="blocktitle">
-                        Floating-point data compression<br>using the Lindstrom-Isenburg technique
+                        Applying Lindstrom-Isenburg floating-point compression to bathymetric data
                     </p>
-                    <p class="blockauthor">by G.W. Lucas<br>Posted January 2027.</p>
+                    <p class="blockauthor">by G.W. Lucas<br>Posted December 2027.</p>
                 </div>
 
 
@@ -91,9 +91,11 @@
 		<p>Floating-point data resists standard compression because its mantissa 
 		bits have high randomness and low repetition (that is, they have high information entropy).
 		Those characteristics make general-purpose algorithms like Deflate ineffective. 
-		The Lindstrom technique improves compression ratios by using an invertible 
-		transform that reduces the number of bits in the mantissa and improves 
-		the overall redundancy of a data set. Once transformed, the data may be 
+		
+		The Lindstrom-Isenburg technique improves compression by mapping floating-point
+		values into an order-preserving integer representation. Predictive differences
+		between these representations frequently contain redundant leading bits,
+		which can be efficiently encoded. Once transformed, the data may be 
 		compressed using a conventional tool such as the Deflate API or a range-coding
 		technique. Later, the compressed data can be extracted by applying a standard
 		decompressor and then applying the inverse transform to restore the original content.</p>
@@ -337,7 +339,7 @@ we were able to reduce storage to substantially less than that.</p>
 
 	<figure>
 		<img class="imageCentered" src="images/Lindstrom/102US00_US4NJ1FF.png" alt="New York/New Jersey harbor approach">
-		<figcaption>Figure 1 &ndash; Bathymetric surface data for New York/New Jersey harbor approach 
+		<figcaption>Figure 2 &ndash; Bathymetric surface data for New York/New Jersey harbor approach 
 		(source: NOAA 2024; product: 102US00_US4NJ1FF; grid: 1621x2104; cell size: 16 meters; rendered using QGIS).</figcaption>
 	</figure>
 	
@@ -484,7 +486,32 @@ to compute safe limits for ship loading and operating speeds in shallow waters.
  
 <h1 id="conclusion">Conclusion</h1>
 
-<p>TBD. Text to follow.</p>
+<p>The Lindstrom-Isenburg floating-point compression technique provides an effective 
+approach for reducing the storage requirements of numerical raster data while preserving
+the original floating-point values. By combining predictive coding with an order-preserving 
+transformation of floating-point representations into integers, the technique produces 
+residuals that can be encoded efficiently using conventional data-compression methods.</p>
+
+<p>Our preliminary investigation with NOAA S-102 bathymetric products indicate that the technique 
+can provide substantial storage reductions, even when applied to data that has already
+been compressed using the Deflate algorithm. The results also illustrate that predictor
+selection is an important consideration. In several test cases, a simple persistence 
+predictor achieved better compression than the more sophisticated triangle predictor.</p>
+
+<p>Our tests also demonstrate the importance of handling no-data values 
+separately when processing raster data containing large regions of land or other
+invalid grid cells. Preprocessing these values improved the effectiveness of predictive compression.</p>
+
+<p>Although the Lindstrom-Isenburg technique was originally developed for scientific 
+visualization and simulation data, its application to modern marine hydrographic products
+illustrates its broader potential. Reduced storage requirements can facilitate the distribution
+and management of high-resolution bathymetric information, particularly in applications 
+involving bandwidth-constrained communications.</p>
+
+<p>The results presented here suggest that floating-point predictive compression is
+a useful addition to the collection of tools available for managing numerical raster data.
+Further investigation of predictor selection, data preprocessing, and entropy coding 
+may provide additional opportunities for improving compression efficiency.</p>
 
 <h1 id="references">References</h1>
 
