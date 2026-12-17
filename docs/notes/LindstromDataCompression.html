@@ -117,8 +117,8 @@
 		an effective predictor will produce residuals with relatively low entropy. 
 		Consequently, the residuals are generally more amenable to compression than 
 		the original data. Predictor-residual techniques exploit this characteristic 
-		to store data using general-purpose data compressors. Extraction data from 
-		the compressed form is generally a straight-forward inverse of the compression 
+		to store data using general-purpose data compressors. Extracting data from 
+		the compressed form is generally a straightforward inverse of the compression 
 		process.</p>
 
 		<figure>
@@ -226,8 +226,8 @@ where shift operations are faster than conditional branches.</p>
  
  <p>where <i>i</i> is the row index of a grid cell and <i>j</i> indicates the column.</p>
  
- <p>For the Gridfour implementation of the Lindstrom and Isenburg technique, we experimented
- with a number of other predictors as alternates. Surprisingly, we found that more powerful 
+ <p>For the Gridfour implementation of the Lindstrom-Isenburg technique, we experimented
+ with a number of other predictors as alternatives. Surprisingly, we found that more powerful 
  predictors do not necessarily reduce the complexity of the mantissa. In fact, for several test cases,
  we obtained better compression ratios using a simple <i>persistence predictor</i>. The persistence predictor
  assumes that the value of interest is identical to the one that preceded it. On that basis,
@@ -260,11 +260,11 @@ where shift operations are faster than conditional branches.</p>
     }
 </pre>
 
-<p>The float-to-ordered-integer mapping technique changes the state of the input
+<p>The float-to-ordered-integer mapping technique changes the states of the input
 bits from value and prediction, but elements of their original structure &ndash;&nbsp;sign,&nbsp;exponent,&nbsp;and mantissa&nbsp;&ndash;
-are preserved through the transformation. If the value and prediction are close, then the
+remain preserved through the transformation. If the value and prediction are close, then the
 sign and exponent parts of the resulting delta will tend to cancel out 
-and be replaced with zeros. Delta is always positive, but the “bias” value will be used
+and be replaced with zeros. The delta value is always positive, but the “bias” value will be used
 to preserve information about which of the inputs, value or prediction, is larger. 
 The calculation of the delta values does not necessarily decrease the entropy
 (complexity) of the mantissa, but in many cases the higher order bits of the mantissa 
@@ -321,8 +321,8 @@ stores both the symbol and the lower-order bits in an array named “code” whi
 The low-order k bits were stored in a non-compressed bit stream rather than being handled
 by a general-purpose compressor. The S-102 test data we used when preparing this 
 article averaged k values of about 15. Consequently, each value stored using Lindstrom’s
-would have required compressed storage for symbols and at least 15 bits per symbol to store 
-the k low-order bits. By storing the low-order bits as part of the code values, 
+original concept would have required compressed storage for symbols plus an additional
+15 bits per symbol to store the k low-order bits. By storing the low-order bits as part of the code values, 
 we were able to reduce storage to substantially less than that.</p>
 
 <h1 id="applications">Lindstrom-Isenburg at work</h1>
@@ -346,12 +346,12 @@ we were able to reduce storage to substantially less than that.</p>
 <p>We selected S-102 products as test subjects for data compression because they
 feature a reasonably complex structure and have practical real-world applications. 
 The source data already included built-in compression using the standard Deflate (gzip)
-algorithm. For our test data set, the Lindstrom technique proved effective in 
+algorithm. For our test dataset, the Lindstrom technique proved effective in 
 further reducing the size of the data.</p>
 
 <p>One feature that is clear from the image is that the ocean bottom has been 
 modified through dredging and obstacle clearance operations. The introduction 
-of artificial features increases the complexity of the data set and influences 
+of artificial features increases the complexity of the dataset and influences 
 the outcome of compression techniques.</p>
 
 <h2 id="test-organization">Test organization, data, and procedures</h2>
@@ -368,7 +368,7 @@ the outcome of compression techniques.</p>
  assigned a value of 1000000.0, indicating “no data”. The no-data value is so much larger 
  in magnitude than standard values that it leads to significant overshoots and
  undershoots when used to compute predictions for valid cells. 
- Testing confirmed that these poor quality predictions degraded compression ratios.</p>
+ Testing confirmed that these poor-quality predictions degraded compression ratios.</p>
  
 <p>Because of that, we extended the Lindstrom compression technique to include
 preprocessing to reduce the impact of no-data values using the following steps:</p>
@@ -480,7 +480,7 @@ limits for ship loading and operating speeds in shallow waters. But it also
 has value in terms of profitability.</p>
  
 <p>Consider the case of a ship operator who is working with out-of-date 
-water level information. For safety purposes, he or she may have to allow a 
+water level information. For safety purposes, an operator may have to allow a 
 larger margin of error when computing under-keel clearances. Suppose that computation 
 underestimates water level by 10 centimeters. Calculations from Patel (2006) show that 
 a loss of 10 centimeters of under-keel clearance for a typical Panamax container 
@@ -489,7 +489,7 @@ In the first quarter of FY 2026, Ocean Network Express reported an average freig
 of $1300 USD per TEU (ShipUniverse, 2026). Based on that figure, a shipping operator
 who underestimated available under-keel clearance by 10 centimeters and had to reduce 
 the freight loaded on a ship by 46 TEU, would lose potential revenue of 46 times $1300 
-or nearly 60 thousand dollars.</p>
+or nearly $60,000 USD.</p>
  
  
 <h1 id="conclusion">Conclusion</h1>
