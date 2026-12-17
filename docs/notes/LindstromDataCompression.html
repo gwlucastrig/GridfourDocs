@@ -450,38 +450,46 @@ dimensions of the original chunks.</p>
 </table>
  
 <h1 id="use-case">A use case for floating-point data compression: S-102 and S-104 products</h1>
+
 <p>In modern computer systems, data storage capacity is abundant and inexpensive. 
 Consequently, data compression has become less important than it was in earlier decades. 
 Even so, improved compression techniques can be valuable when data must be shared across 
 network-based file systems or transmitted across bandwidth-limited channels.
- For example, consider marine operations in harbors and rivers.</p>
- 
+For example, consider marine operations in harbors and rivers.</p>
+
 <p>Although bathymetric data issued in S-102 tends to be stable over time,
- it can change due to dredging activity and natural shoaling and scouring 
- processes (NOAA, n.d.). So it is feasible for a user to download a large 
- collection of S-102 data files once and maintain them with occasional updates. 
- However, marine operations also use a number of time-dependent analysis and 
- forecast products for tide, rainfall, and storm surge data. These are issued 
- in a related format according to the IHO specification <i>S-104 Tidal Information 
- for Surface Navigation Product</i> (IHO, 2024b). Low water levels can significantly
- reduce under-keel clearance for marine vessels operating in rivers and harbors.</p>
+it can change due to dredging activity and natural shoaling and scouring 
+processes (NOAA, n.d.). So it is feasible for a user to download a large 
+collection of S-102 data files once and maintain them with occasional updates. 
+However, marine operations also use a number of time-dependent analysis and 
+forecast products for tide, rainfall, and storm surge data. These are issued 
+in a related format according to the IHO specification <i>S-104 Tidal Information 
+for Surface Navigation Product</i> (IHO, 2024b). Low water levels can significantly
+reduce under-keel clearance for marine vessels operating in rivers and harbors.</p>
  
- <p>To evaluate under-keel clearance, it is necessary to combine stable bathymetry 
- information with dynamic water-level data. Often, especially for ships at sea,
- S-102 and S-104 formatted data must be transmitted over bandwidth-limited channels.
- So the ability to reduce the size of data products can help expedite
- the communication of time-sensitive information.</p>
+<p>To evaluate under-keel clearance, it is necessary to combine stable bathymetry 
+information with dynamic water-level data. Often, especially for ships at sea,
+S-102 and S-104 formatted data must be transmitted over bandwidth-limited channels.
+So the ability to reduce the size of data products can help expedite
+the communication of time-sensitive information.</p>
  
-<p>Having accurate information about water levels and bathymetry allows shipping operators 
-to compute safe limits for ship loading and operating speeds in shallow waters. 
- For example, calculations from Patel (2006) show that a loss of 10 centimeters 
- of under-keel clearance for a typical Panamax container vessel can reduce 
- payload capacity by 650 tonnes, or about 46 twenty-foot equivalent containers (TEU).
- In the first quarter of FY 2026, Ocean Network Express averaged a freight rate of $1300 U.S.
- per TEU (ShipUniverse, 2026). So, a shipping operator underestimating 
- the available water levels by 10 centimeters would have to reduce the amount of freight 
- loaded on a ship by 46 TEU, for a loss of revenue of 46 times $1300 or nearly 
- 60 thousand dollars.</p>
+<p>The ability to obtain water-level information in a timely manner is important
+both for safety of operations and economic considerations. Accurate data
+about water levels and bathymetry allows shipping managers to compute safe
+limits for ship loading and operating speeds in shallow waters. But it also
+has value in terms of profitability.</p>
+ 
+<p>Consider the case of a ship operator who is working with out-of-date 
+water level information. For safety purposes, he or she may have to allow a 
+larger margin of error when computing under-keel clearances. Suppose that computation 
+underestimates water level by 10 centimeters. Calculations from Patel (2006) show that 
+a loss of 10 centimeters of under-keel clearance for a typical Panamax container 
+vessel can reduce payload capacity by 650 tonnes, or about 46 twenty-foot equivalent containers (TEU).
+In the first quarter of FY 2026, Ocean Network Express reported an average freight rate 
+of $1300 USD per TEU (ShipUniverse, 2026). Based on that figure, a shipping operator
+who underestimated available under-keel clearance by 10 centimeters and had to reduce 
+the freight loaded on a ship by 46 TEU, would lose potential revenue of 46 times $1300 
+or nearly 60 thousand dollars.</p>
  
  
 <h1 id="conclusion">Conclusion</h1>
