@@ -10,3 +10,4 @@ https://gwlucastrig.github.io/GridfourDocs/notes/ElevationGeoTiff1.html
 https://gwlucastrig.github.io/GridfourDocs/notes/ElevationGeoTiff2.html
 https://gwlucastrig.github.io/GridfourDocs/notes/VirtualRaster.html
 https://gwlucastrig.github.io/GridfourDocs/notes/EntropyMetricForDataCompression.html
+https://gwlucastrig.github.io/GridfourDocs/notes/LindstromDataCompression.html
